@@ -1,0 +1,22 @@
+{
+  "name": "LifePlan Studio",
+  "short_name": "LifePlan",
+  "description": "A guided, private financial-planning workspace for UK households and UK university students.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#edf5f0",
+  "theme_color": "#073d2c",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

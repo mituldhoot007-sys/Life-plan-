@@ -1,0 +1,14 @@
+{
+  // Cloudflare Workers config for LifePlan Studio. Deploy with: npx wrangler deploy
+  "name": "lifeplan-studio",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/", "/index.html", "/api/*"]
+  },
+  "observability": { "enabled": true }
+  // Secrets (never commit them): ALPHA_VANTAGE_API_KEY and/or TWELVE_DATA_API_KEY
+  //   npx wrangler secret put ALPHA_VANTAGE_API_KEY
+}
