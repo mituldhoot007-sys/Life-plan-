@@ -1,7 +1,7 @@
 {
-  "name": "LifePlan Studio",
-  "short_name": "LifePlan",
-  "description": "A guided, private financial-planning workspace for UK households and UK university students.",
+  "name": "Budget planner",
+  "short_name": "Budget",
+  "description": "Monthly budgeting app in pounds",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

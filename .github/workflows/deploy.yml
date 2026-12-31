@@ -13,7 +13,6 @@ jobs:
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      ALPHA_VANTAGE_API_KEY: ${{ secrets.ALPHA_VANTAGE_API_KEY }}
     steps:
       - uses: actions/checkout@v5
 
@@ -30,11 +29,6 @@ jobs:
             echo "::error::Add these in Settings → Secrets and variables → Actions, then re-run this workflow:$missing"
             exit 1
           fi
-          [ -n "$ALPHA_VANTAGE_API_KEY" ] || echo "::warning::ALPHA_VANTAGE_API_KEY isn't set, so live share prices stay off. Everything else works."
 
       - name: Deploy the site
         run: npx --yes wrangler@4 deploy
-
-      - name: Store the Alpha Vantage key on Cloudflare
-        if: env.ALPHA_VANTAGE_API_KEY != ''
-        run: printf '%s' "$ALPHA_VANTAGE_API_KEY" | npx --yes wrangler@4 secret put ALPHA_VANTAGE_API_KEY
